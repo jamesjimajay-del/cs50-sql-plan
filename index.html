@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS50 SQL: your 6-week plan</title>
+<meta name="description" content="The full 11-hour Harvard SQL course in 45 tick-off steps: 30-45 minute sessions, every requirement for the free CS50 certificate, and your own JobCover database built step by step along the way.">
+<style>
+:root{--ink:#251f21;--ink2:#585254;--ink4:#c0bebf;--hair:#eae9ea;--raised:#f4efec;--teal:#73a89a;--page:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--raised);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:var(--ink);font-size:14px;line-height:24px}
+.card{max-width:720px;margin:0 auto;background:var(--page);padding:24px 20px 40px;min-height:100vh}
+@media(min-width:768px){.card{padding:36px 36px 56px}}
+h1{font-size:28px;line-height:36px;margin:0 0 4px;letter-spacing:-0.025em;font-weight:500}
+@media(min-width:768px){h1{font-size:34px}}
+.fact{color:var(--ink2);margin:0 0 12px}.fact.known{color:var(--teal);font-weight:600}
+.intro{margin:0 0 20px;color:var(--ink)}
+.hero{width:100%;border-radius:16px;display:block}
+.caption{color:var(--ink2);font-size:12px;line-height:20px;margin:6px 0 0}
+.group{margin-top:32px}
+.glabel{color:var(--ink2);font-size:12px;line-height:20px}
+h2{font-size:21px;line-height:28px;margin:0 0 10px;letter-spacing:-0.025em;font-weight:500}
+.callout{border-left:3px solid var(--teal);background:var(--raised);border-radius:0 8px 8px 0;padding:10px 14px;margin:10px 0;font-size:13px;line-height:20px}
+.callout.warn{border-left-color:#d9a441}
+.callout a{color:var(--teal)}
+.segs{display:flex;gap:4px;margin:8px 0 4px}
+.seg{flex:1;height:10px;border-radius:5px;background:var(--hair);overflow:hidden}
+.seg>div{height:100%;background:var(--teal);border-radius:5px;transition:width .2s;width:0}
+.seg-labels{display:flex;gap:4px;margin-bottom:4px}.seg-labels span{flex:1;text-align:center;font-size:10px;line-height:14px;color:var(--ink4)}
+.pace{display:flex;gap:8px;margin:12px 0 8px}
+.pace button{padding:8px 16px;border-radius:8px;border:1px solid var(--hair);background:#fff;font-size:14px;cursor:pointer}
+.pace button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.tl{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:8px 0 4px}
+.tl-cell{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border:1px solid var(--hair);border-radius:10px}
+.tl-w{font-size:13px;font-weight:600}.tl-name{font-size:11px;line-height:14px;color:var(--ink2)}
+.tl-p{margin-top:2px;font-size:11px;font-weight:600;line-height:18px;padding:0 8px;border-radius:9px;background:var(--teal);color:#fff}
+.tl-p-empty{background:transparent;min-height:18px;padding:0}
+.tl-band{grid-column:3/8;margin-top:2px;padding:6px 10px;border-radius:8px;background:rgba(115,168,154,.18);color:var(--teal);font-size:12px;font-weight:600;text-align:center}
+@media(max-width:520px){.tl-name{display:none}.tl-band{font-size:11px;padding:6px}}
+ol.steps,ul.items{margin:6px 0;padding-left:22px}ol.steps li,ul.items li{margin:8px 0;font-size:14px;line-height:22px}
+ol.steps li::marker{color:var(--ink2)}
+.sessions{display:flex;flex-direction:column}
+.row{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--hair);align-items:flex-start}
+.row:first-child{border-top:none}
+.row.project{background:rgba(115,168,154,.08);border:1px solid rgba(115,168,154,.35);border-radius:12px;padding:10px 12px;margin:6px 0}
+.check{flex:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:none;border:none;padding:0;margin:-10px 0 -10px -10px;cursor:pointer}
+.row.project .check{margin-left:-4px}
+.body{flex:1;min-width:0}
+.title{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;font-weight:600}
+.title a{color:var(--ink);text-decoration:none}.title a:hover{text-decoration:underline}
+.n{flex:none;min-width:22px;height:22px;border-radius:11px;background:var(--raised);color:var(--ink2);font-size:12px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;padding:0 6px}
+.n-project{background:var(--teal);color:#fff}
+.tag{flex:none;font-size:11px;font-weight:600;line-height:18px;padding:0 8px;border-radius:9px;background:var(--raised);color:var(--ink2)}
+.tag-project{background:rgba(115,168,154,.18);color:var(--teal)}
+.watch{flex:none;margin-left:auto;font-size:12px;font-weight:400;color:var(--ink2)}
+.meta{color:var(--ink2);font-size:13px;line-height:20px;margin-top:2px}
+.practice{color:var(--ink2);font-size:13px;line-height:20px}
+.row.done .title,.row.done .meta,.row.done .practice{opacity:.55}
+.row.done .title a{text-decoration:line-through}
+.tables{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:4px 0}
+.table{border:1px solid var(--hair);border-radius:12px;padding:10px 12px}
+.tname{font-size:14px;font-weight:600;color:var(--teal)}
+.tpurpose{font-size:12px;line-height:18px;color:var(--ink2);margin:2px 0 6px}
+.table ul{margin:0;padding:0;list-style:none}
+.table li{font-size:12px;line-height:20px;border-top:1px solid var(--hair);padding:2px 0}
+.table li:first-child{border-top:none}
+.facts{margin:6px 0}.factrow{display:flex;gap:16px;padding:10px 0;border-top:1px solid var(--hair)}
+.factrow:first-child{border-top:none}.factrow .fl{flex:none;width:110px;font-weight:600}.factrow .fv{flex:1;min-width:0}
+h3{font-size:15px;margin:18px 0 2px;font-weight:600}h3 small{display:block;font-weight:400;color:var(--ink2);font-size:12px}
+.closing{margin-top:36px;color:var(--ink2);font-size:12px;line-height:20px}
+@media(max-width:480px){.watch{flex-basis:100%;margin-left:30px}}
+</style></head><body><div class="card">
+<h1>CS50 SQL: your 6-week plan</h1>
+<p class="fact" id="fact">0 of 45 steps done</p>
+<p class="intro">The full 11-hour Harvard SQL course in 45 tick-off steps: 30-45 minute sessions, every requirement for the free CS50 certificate, and your own JobCover database built step by step along the way. Sessions play the official lecture videos hosted by CS50 itself - no ads - and open at the right minute.</p>
+<img class="hero" src="hero.png" alt="Illustration of a desk with a laptop showing a table grid, a wall calendar with checked days, and a coffee cup">
+<div class="caption">Illustration.</div>
+
+<section class="group"><h2>Your pace</h2>
+<div class="segs" id="segs" role="img" aria-label="progress by stage"><div class="seg"><div data-seg="w0"></div></div><div class="seg"><div data-seg="w1"></div></div><div class="seg"><div data-seg="w2"></div></div><div class="seg"><div data-seg="w3"></div></div><div class="seg"><div data-seg="w4"></div></div><div class="seg"><div data-seg="w5"></div></div><div class="seg"><div data-seg="w6"></div></div><div class="seg"><div data-seg="proj"></div></div></div>
+<div class="seg-labels"><span>W0</span><span>W1</span><span>W2</span><span>W3</span><span>W4</span><span>W5</span><span>W6</span><span>Final</span></div>
+<div class="caption" id="pct">0 of 45 done - 0%. Each bar is one stage of the plan.</div>
+<div class="pace" role="group" aria-label="Steps per day">
+<button type="button" id="pace1" onclick="setPace('steady')">1 a day</button>
+<button type="button" id="pace2" onclick="setPace('fast')">2 a day</button>
+</div>
+<div class="caption" id="eta"></div>
+</section>
+
+<section class="group"><h2>When the project happens</h2>
+<div class="tl" role="img" aria-label="Timeline: project milestone P1 lands at the end of Week 2, then one milestone each week through Week 6, alongside the video sessions"><div class="tl-cell"><span class="tl-w">W0</span><span class="tl-name">Querying</span><span class="tl-p tl-p-empty"></span></div><div class="tl-cell"><span class="tl-w">W1</span><span class="tl-name">Relating</span><span class="tl-p tl-p-empty"></span></div><div class="tl-cell"><span class="tl-w">W2</span><span class="tl-name">Designing</span><span class="tl-p">P1</span></div><div class="tl-cell"><span class="tl-w">W3</span><span class="tl-name">Writing</span><span class="tl-p">P2</span></div><div class="tl-cell"><span class="tl-w">W4</span><span class="tl-name">Viewing</span><span class="tl-p">P3</span></div><div class="tl-cell"><span class="tl-w">W5</span><span class="tl-name">Optimizing</span><span class="tl-p">P4</span></div><div class="tl-cell"><span class="tl-w">W6</span><span class="tl-name">Scaling</span><span class="tl-p">P5</span></div><div class="tl-band">Your project, built alongside the sessions</div></div>
+<div class="callout"><b>Start at the end of Week 2</b><br>Project work begins right after Problem Set 2, never after the course. One milestone (P1-P5) lands each week alongside your video sessions, about one extra hour a week. By the end of Week 6 the database is built, so the final 3-5 days are only for DESIGN.md, the video and submitting.</div>
+</section>
+
+<section class="group"><h2>The free certificate</h2>
+<ol class="steps">
+<li>Score at least 70% on each of the 7 problem sets, Weeks 0 to 6. Submit each one from cs50.dev with submit50; it is graded in minutes.</li>
+<li>Submit the final project: DESIGN.md, schema.sql, queries.sql and a video of up to 3 minutes. The P1-P5 milestones below build it for you as you go.</li>
+<li>Open your gradebook and claim the free CS50 Certificate. Everything ticked on this page means it is earned.</li>
+</ol>
+<div class="callout"><b>What it costs</b><br>The course and the CS50 certificate are free. Only the optional verified certificate from edX costs money. Official rules: <a href="https://cs50.harvard.edu/sql/certificate/" target="_blank" rel="noopener">cs50.harvard.edu/sql/certificate</a>.</div>
+</section>
+
+<section class="group"><div class="glabel">official video · 1 h 19 min</div><h2>Week 0 - Querying</h2><div class="callout"><b>Before Session 1</b><br>The course runs in a free cloud VS Code at <a href="https://cs50.dev/" target="_blank" rel="noopener">cs50.dev</a> - sign in with a free GitHub account. Submit problem sets for feedback with a free <a href="https://cs50.edx.org/sql" target="_blank" rel="noopener">edX account</a>.</div><div class="sessions">
+      <div class="row" data-id="s1">
+        <button type="button" class="check" aria-pressed="false" aria-label="Mark Databases and setup done" onclick="toggle('s1')"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="#c0bebf" stroke-width="1.5"/></svg></button>
+        <div class="body">
+          <div class="title">
+            <span class="n">1</span>
+            <a href="https://cdn.cs50.net/sql/2023/x/lectures/0/lecture0-720p.mp4" target="_blank" rel="noopener">Databases and setup</a>
+            
+            <span class="watch">Watch from 0:00</span>
+          </div>
+          <div class="meta">0:00-15:20 &middot; ~15 min &middot; Intro, why databases, VS Code + SQLite</div>
+          <div class="practice">Practice: Get cs50.dev running with a free GitHub account.</div>
+        </div>
+      </div>
+      <div class="row" data-id="s2">
+        <button type="button" class="check" aria-pressed="false" aria-label="Mark Selecting and filtering done" onclick="toggle('s2')"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="#c0bebf" stroke-width="1.5"/></svg></button>
+        <div class="body">
+          <div class="title">
+            <span class="n">2</span>
+            <a href="https://cdn.cs50.net/sql/2023/x/lectures/0/lecture0-720p.mp4#t=920" target="_blank" rel="noopener">Selecting and filtering</a>
+            
+            <span class="watch">Watch from 15:20</span>
+          </div>
+          <div class="meta">15:20-47:34 &middot; ~32 min &middot; SELECT, LIMIT, WHERE, NULL, LIKE</div>
+          <div class="practice">Practice: Re-run each query from the segment.</div>
+        </div>
+      </div>
+      <div class="row" data-id="s3">
+        <button type="button" class="check" aria-pressed="false" aria-label="Mark Conditions and sorting done" onclick="toggle('s3')"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="#c0bebf" stroke-width="1.5"/></svg></button>
+        <div class="body">
+          <div class="title">
+            <span class="n">3</span>
+            <a href="https://cdn.cs50.net/sql/2023/x/lectures/0/lecture0-720p.mp4#t=2854" target="_blank" rel="noopener">Conditions and sorting</a>
+            
+            <span class="watch">Watch from 47:34</span>
+          </div>
+          <div class="meta">47:34-1:02:24 &middot; ~15 min &middot; BETWEEN, AND/OR, ORDER BY</div>
+          <div class="practice">Practice: Same, on the lecture database.</div>
+        </div>
+      </div>
+      <div class="row" data-id="s4">
+        <button type="button" class="check" aria-pressed="false" aria-label="Mark Aggregates done" onclick="toggle('s4')"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="#c0bebf" stroke-width="1.5"/></svg></button>
+        <div class="body">
+          <div class="title">
+            <span class="n">4</span>
+            <a href="https://cdn.cs50.net/sql/2023/x/lectures/0/lecture0-720p.mp4#t=3744" target="_blank" rel="noopener">Aggregates</a>
+            
+            <span class="watch">Watch from 1:02:24</span>
+          </div>
+          <div class="meta">1:02:24-1:19:13 &middot; ~17 min &middot; Aggregate functions: COUNT, AVG, ROUND, DISTINCT</div>
+          <div class="practice">Practice: Same.</div>
+        </div>
+      </div>
+      <div class="row" data-id="s5">
+        <button type="button" class="check" aria-pressed="false" aria-label="Mark Problem Set 0 done" onclick="toggle('s5')"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="#c0bebf" stroke-width="1.5"/></svg></button>
+        <div class="body">
+          <div class="title">
+            <span class="n">5</span>
+            <a href="https://cs50.harvard.edu/sql/psets/0/" target="_blank" rel="noopener">Problem Set 0</a>
+            <span class="tag">Certificate</span>
+            <span class="watch">Open Problem Set 0</span>
+          </div>
+          <div class="meta">Cyberchase; warmups: 36 Views, Normals, Players</div>
+          
+        </div>
+      </div></div></section>
+<section class="group"><div class="glabel">official video · 1 h 42 min</div><h2>Week 1 - Relating</h2><div class="sessions">
+      <div class="row" data-id="s6">
+        <button type="button" class="check" aria-pressed="false" aria-label="Mark Relationships and keys done" onclick="toggle('s6')"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="#c0bebf" stroke-width="1.5"/></svg></button>
+        <div class="body">
+          <div class="title">
+            <span class="n">6</span>
+            <a href="https://cdn.cs50.net/sql/2023/x/lectures/1/lecture1-720p.mp4" target="_blank" rel="noopener">Relationships and keys</a>
+            
+            <span class="watch">Watch from 0:00</span>
+          </div>
+          <div class="meta">0:00-17:05 &middot; ~17 min &middot; Redundancy, relationships, ER diagrams, primary keys</div>
+          <div class="practice">Practice: Sketch an ER diagram for one app you use.</div>
+        </div>
+      </div>
+      <div class="row" data-id="s7">
+        <button type="button" class="check" aria-pressed="false" aria-label="Mark Foreign keys and subqueries done" onclick="toggle('s7')"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="#c0bebf" stroke-width="1.5"/></svg></button>
+        <div class="body">
+          <div class="title">
+            <span class="n">7</span>
+            <a href="https://cdn.cs50.net/sql/2023/x/lectures/1/lecture1-720p.mp4#t=1025" target="_blank" rel="noopener">Foreign keys and subqueries</a>
+            
+            <span class="watch">Watch from 17:05</span>
+          </div>
+          <div class="meta">17:05-47:33 &middot; ~30 min &middot; Foreign keys, subqueries</div>
+          <div class="practice">Practice: Re-run the segment's subqueries.</div>
+        </div>
+      </div>
+      <div class="row" data-id="s8">
+        <button type="button" class="check" aria-pressed="false" aria-label="Mark IN and JOINs done" onclick="toggle('s8')"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="#c0bebf" stroke-width="1.5"/></svg></button>
+        <div class="body">
+          <div class="title">
+            <span class="n">8</span>
+            <a href="https://cdn.cs50.net/sql/2023/x/lectures/1/lecture1-720p.mp4#t=2853" target="_blank" rel="noopener">IN and JOINs</a>
+            
+            <span class="watch">Watch from 47:33</span>
+          </div>
+          <div class="meta">47:33-1:06:17 &middot; ~19 min &middot; IN, complex subqueries, JOINs</div>
+          <div class="practice">Practice: Same.</div>
+        </div>
+      </div>
+      <div class="row" data-id="s9">
+        <button type="button" class="check" aria-pressed="false" aria-label="Mark Join types, sets and groups done" onclick="toggle('s9')"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="#c0bebf" stroke-width="1.5"/></svg></button>
+        <div class="body">
+          <div class="title">
+            <span class="n">9</span>
+            <a href="https://cdn.cs50.net/sql/2023/x/lectures/1/lecture1-720p.mp4#t=3977" target="_blank" rel="noopener">Join types, sets and groups</a>
+            
+            <span class="watch">Watch from 1:06:17</span>
+          </div>
+          <div class="meta">1:06:17-1:41:39 &middot; ~35 min &middot; LEFT, RIGHT and FULL JOINs, UNION/INTERSECT/EXCEPT, GROUP BY, HAVING</div>
+          <div class="practice">Practice: Same.</div>
+        </div>
+      </div>
+      <div class="row" data-id="s10">
+        <button type="button" class="check" aria-pressed="false" aria-label="Mark Problem Set 1, part 1 done" onclick="toggle('s10')"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="#c0bebf" stroke-width="1.5"/></svg></button>
+        <div class="body">
+          <div class="title">
+            <span class="n">10</span>
+            <a href="https://cs50.harvard.edu/sql/psets/1/" target="_blank" rel="noopener">Problem Set 1, part 1</a>
+            <span class="tag">Certificate</span>
+            <span class="watch">Open Problem Set 1</span>
+          </div>
+          <div class="meta">Packages, Please! and DESE</div>
+          
+        </div>
+      </div>
+      <div class="row" data-id="s11">
+        <button type="button" class="check" aria-pressed="false" aria-label="Mark Problem Set 1, part 2 done" onclick="toggle('s11')"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="#c0bebf" stroke-width="1.5"/></svg></button>
+        <div class="body">
+          <div class="title">
+            <span class="n">11</span>
+            <a href="https://cs50.harvard.edu/sql/psets/1/" target="_blank" rel="noopener">Problem Set 1, part 2</a>
+            <span class="tag">Certificate</span>
+            <span class="watch">Open Problem Set 1</span>
+          </div>
+          <div class="meta">Moneyball</div>
+          
+        </div>
+      </div></div></section>
+<section class="group"><div class="glabel">official video · 1 h 21 min</div><h2>Week 2 - Designing</h2><div class="callout"><b>Your project starts here</b><br>Default idea: a JobCover analytics database - clients, orders, associates, delivery times - answering questions like which associate is fastest and which job sources convert. From this week on, one project milestone (P1-P5) lands at the end of each week, so the final project is built by the time you get there. The full step-by-step guide is the last section of this page. Have another idea? Swap it in; the milestones stay the same.</div><div class="sessions">
+      <div class="row" data-id="s12">
+        <button type="button" class="check" aria-pressed="false" aria-label="Mark Schemas and normalizing done" onclick="toggle('s12')"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="#c0bebf" stroke-width="1.5"/></svg></button>
+        <div class="body">
+          <div class="title">
+            <span class="n">12</span>
+            <a href="https://cdn.cs50.net/sql/2023/x/lectures/2/lecture2-720p.mp4" target="_blank" rel="noopener">Schemas and normalizing</a>
+            
+            <span class="watch">Watch from 0:00</span>
+          </div>
+          <div class="meta">0:00-20:23 &middot; ~20 min &middot; Schemas, normalization</div>
+          <div class="practice">Practice: Re-create the lecture schema.</div>
+        </div>
+      </div>
+      <div class="row" data-id="s13">
+        <button type="button" class="check" aria-pressed="false" aria-label="Mark Creating tables done" onclick="toggle('s13')"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="#c0bebf" stroke-width="1.5"/></svg></button>
+        <div class="body">
+          <div class="title">
+            <span class="n">13</span>
+            <a href="https://cdn.cs50.net/sql/2023/x/lectures/2/lecture2-720p.mp4#t=1223" target="_blank" rel="noopener">Creating tables</a>
+            
+            <span class="watch">Watch from 20:23</span>
+          </div>
+          <div class="meta">20:23-54:00 &middot; ~34 min &middot; CREATE TABLE, data types, refined schema with keys</div>
+          <div class="practice">Practice: Same.</div>
+        </div>
+      </div>
+      <div class="row" data-id="s14">
+        <button type="button" class="check" aria-pressed="false" aria-label="Mark Constraints and altering done" onclick="toggle('s14')"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="#c0bebf" stroke-width="1.5"/></svg></button>
+        <div class="body">
+          <div class="title">
+            <span class="n">14</span>
+            <a href="https://cdn.cs50.net/sql/2023/x/lectures/2/lecture2-720p.mp4#t=3240" target="_blank" rel="noopener">Constraints and altering</a>
+            
+            <span class="watch">Watch from 54:00</span>
+          </div>
+          <div class="meta">54:00-1:21:24 &middot; ~27 min &middot; NOT NULL, UNIQUE, CHECK, ALTER TABLE, foreign keys</div>
+          <div class="practice">Practice: Same.</div>
+        </div>
+      </div>
+      <div class="row" data-id="s15">
+        <button type="button" class="check" aria-pressed="false" aria-label="Mark Problem Set 2 done" onclick="toggle('s15')"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="#c0bebf" stroke-width="1.5"/></svg></button>
+        <div class="body">
+          <div class="title">
+            <span class="n">15</span>
+            <a href="https://cs50.harvard.edu/sql/psets/2/" target="_blank" rel="noopener">Problem Set 2</a>
+            <span class="tag">Certificate</span>
+            <span class="watch">Open Problem Set 2</span>
+          </div>
+          <div class="meta">ATL, Happy to Connect, Union Square Donuts</div>
+          
+        </div>
+      </div>
+      <div class="row project" data-id="p1">
+        <button type="button" class="check" aria-pressed="false" aria-label="Mark Pick your project idea done" onclick="toggle('p1')"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="#c0bebf" stroke-width="1.5"/></svg></button>
+        <div class="body">
+          <div class="title">
+            <span class="n n-project">P1</span>
+            <a href="https://cs50.harvard.edu/sql/project/" target="_blank" rel="noopener">Pick your project idea</a>
+            <span class="tag tag-project">Your project</span>
+            <span class="watch">Open the project brief</span>
+          </div>
+          <div class="meta">Default: a JobCover analytics database - clients, orders, associates, delivery times. Swappable for any idea you like; it just needs real tables and real questions. The step-by-step guide is at the bottom of this page.</div>
+          
+        </div>
+      </div></div></section>
+<section class="group"><div class="glabel">official video · 1 h 41 min</div><h2>Week 3 - Writing</h2><div class="sessions">
+      <div class="row" data-id="s16">
+        <button type="button" class="check" aria-pressed="false" aria-label="Mark Inserting and deleting done" onclick="toggle('s16')"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="#c0bebf" stroke-width="1.5"/></svg></button>
+        <div class="body">
+          <div class="title">
+            <span class="n">16</span>
+            <a href="https://cdn.cs50.net/sql/2023/x/lectures/3/lecture3-720p.mp4" target="_blank" rel="noopener">Inserting and deleting</a>
+            
+            <span class="watch">Watch from 0:00</span>
+          </div>
+          <div class="meta">0:00-45:57 &middot; ~46 min &middot; INSERT, importing CSVs, DELETE</div>
+          <div class="practice">Practice: Import a CSV of your own.</div>
+        </div>
+      </div>
+      <div class="row" data-id="s17">
+        <button type="button" class="check" aria-pressed="false" aria-label="Mark Deleting safely done" onclick="toggle('s17')"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="#c0bebf" stroke-width="1.5"/></svg></button>
+        <div class="body">
+          <div class="title">
+            <span class="n">17</span>
+            <a href="https://cdn.cs50.net/sql/2023/x/lectures/3/lecture3-720p.mp4#t=2757" target="_blank" rel="noopener">Deleting safely</a>
+            
+            <span class="watch">Watch from 45:57</span>
+          </div>
+          <div class="meta">45:57-1:00:49 &middot; ~15 min &middot; Foreign key constraints during deletion</div>
+          <div class="practice">Practice: Re-run the segment's deletes.</div>
+        </div>
+      </div>
+      <div class="row" data-id="s18">
+        <button type="button" class="check" aria-pressed="false" aria-label="Mark Updating done" onclick="toggle('s18')"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="#c0bebf" stroke-width="1.5"/></svg></button>
+        <div class="body">
+          <div class="title">
+            <span class="n">18</span>
+            <a href="https://cdn.cs50.net/sql/2023/x/lectures/3/lecture3-720p.mp4#t=3649" target="_blank" rel="noopener">Updating</a>
+            
+            <span class="watch">Watch from 1:00:49</span>
+          </div>
+          <div class="meta">1:00:49-1:22:45 &middot; ~22 min &middot; UPDATE</div>
+          <div class="practice">Practice: Same.</div>
+        </div>
+      </div>
+      <div class="row" data-id="s19">
+        <button type="button" class="check" aria-pressed="false" aria-label="Mark Triggers and soft deletes done" onclick="toggle('s19')"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="#c0bebf" stroke-width="1.5"/></svg></button>
+        <div class="body">
+          <div class="title">
+            <span class="n">19</span>
+            <a href="https://cdn.cs50.net/sql/2023/x/lectures/3/lecture3-720p.mp4#t=4965" target="_blank" rel="noopener">Triggers and soft deletes</a>
+            
+            <span class="watch">Watch from 1:22:45</span>
+          </div>
+          <div class="meta">1:22:45-1:40:57 &middot; ~18 min &middot; Triggers, soft deletions</div>
+          <div class="practice">Practice: Write one trigger of your own.</div>
+        </div>
+      </div>
+      <div class="row" data-id="s20">
+        <button type="button" class="check" aria-pressed="false" aria-label="Mark Problem Set 3 done" onclick="toggle('s20')"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="#c0bebf" stroke-width="1.5"/></svg></button>
+        <div class="body">
+          <div class="title">
+            <span class="n">20</span>
+            <a href="https://cs50.harvard.edu/sql/psets/3/" target="_blank" rel="noopener">Problem Set 3</a>
+            <span class="tag">Certificate</span>
+            <span class="watch">Open Problem Set 3</span>
+          </div>
+          <div class="meta">Don't Panic!, Meteorite Cleaning</div>
+          
+        </div>
+      </div>
+      <div class="row project" data-id="p2">
+        <button type="button" class="check" aria-pressed="false" aria-label="Mark Design your project schema done" onclick="toggle('p2')"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="#c0bebf" stroke-width="1.5"/></svg></button>
+        <div class="body">
+          <div class="title">
+            <span class="n n-project">P2</span>
+            <a href="https://cs50.harvard.edu/sql/project/" target="_blank" rel="noopener">Design your project schema</a>
+            <span class="tag tag-project">Your project</span>
+            <span class="watch">Open the project brief</span>
+          </div>
+          <div class="meta">Tables, keys and relationships for your idea. Sketch the ER diagram and start DESIGN.md while designing is fresh.</div>
+          
+        </div>
+      </div></div></section>
+<section class="group"><div class="glabel">official video · 1 h 22 min</div><h2>Week 4 - Viewing</h2><div class="sessions">
+      <div class="row" data-id="s21">
+        <button type="button" class="check" aria-pressed="false" aria-label="Mark Many-to-many and views done" onclick="toggle('s21')"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="#c0bebf" stroke-width="1.5"/></svg></button>
+        <div class="body">
+          <div class="title">
+            <span class="n">21</span>
+            <a href="https://cdn.cs50.net/sql/2023/x/lectures/4/lecture4-720p.mp4" target="_blank" rel="noopener">Many-to-many and views</a>
+            
+            <span class="watch">Watch from 0:00</span>
+          </div>
+          <div class="meta">0:00-21:23 &middot; ~21 min &middot; Many-to-many modeling, CREATE VIEW</div>
+          <div class="practice">Practice: Build one view on the lecture database.</div>
+        </div>
+      </div>
+      <div class="row" data-id="s22">
+        <button type="button" class="check" aria-pressed="false" aria-label="Mark Aggregating and CTEs done" onclick="toggle('s22')"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="#c0bebf" stroke-width="1.5"/></svg></button>
+        <div class="body">
+          <div class="title">
+            <span class="n">22</span>
+            <a href="https://cdn.cs50.net/sql/2023/x/lectures/4/lecture4-720p.mp4#t=1283" target="_blank" rel="noopener">Aggregating and CTEs</a>
+            
+            <span class="watch">Watch from 21:23</span>
+          </div>
+          <div class="meta">21:23-53:07 &middot; ~32 min &middot; Aggregating views, temporary views, CTEs</div>
+          <div class="practice">Practice: Same.</div>
+        </div>
+      </div>
+      <div class="row" data-id="s23">
+        <button type="button" class="check" aria-pressed="false" aria-label="Mark Securing with views done" onclick="toggle('s23')"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="#c0bebf" stroke-width="1.5"/></svg></button>
+        <div class="body">
+          <div class="title">
+            <span class="n">23</span>
+            <a href="https://cdn.cs50.net/sql/2023/x/lectures/4/lecture4-720p.mp4#t=3187" target="_blank" rel="noopener">Securing with views</a>
+            
+            <span class="watch">Watch from 53:07</span>
+          </div>
+          <div class="meta">53:07-1:22:26 &middot; ~29 min &middot; Anonymizing data, triggers on views</div>
+          <div class="practice">Practice: Same.</div>
+        </div>
+      </div>
+      <div class="row" data-id="s24">
+        <button type="button" class="check" aria-pressed="false" aria-label="Mark Problem Set 4 done" onclick="toggle('s24')"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="#c0bebf" stroke-width="1.5"/></svg></button>
+        <div class="body">
+          <div class="title">
+            <span class="n">24</span>
+            <a href="https://cs50.harvard.edu/sql/psets/4/" target="_blank" rel="noopener">Problem Set 4</a>
+            <span class="tag">Certificate</span>
+            <span class="watch">Open Problem Set 4</span>
+          </div>
+          <div class="meta">Census Taker, The Private Eye, Bed and Breakfast</div>
+          
+        </div>
+      </div>
+      <div class="row project" data-id="p3">
+        <button type="button" class="check" aria-pressed="false" aria-label="Mark Build the core tables done" onclick="toggle('p3')"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="#c0bebf" stroke-width="1.5"/></svg></button>
+        <div class="body">
+          <div class="title">
+            <span class="n n-project">P3</span>
+            <a href="https://cs50.harvard.edu/sql/project/" target="_blank" rel="noopener">Build the core tables</a>
+            <span class="tag tag-project">Your project</span>
+            <span class="watch">Open the project brief</span>
+          </div>
+          <div class="meta">CREATE TABLE statements for your schema, plus a small set of real or sample rows you can actually query.</div>
+          
+        </div>
+      </div></div></section>
+<section class="group"><div class="glabel">official video · 1 h 29 min</div><h2>Week 5 - Optimizing</h2><div class="sessions">
+      <div class="row" data-id="s25">
+        <button type="button" class="check" aria-pressed="false" aria-label="Mark Indexes done" onclick="toggle('s25')"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="#c0bebf" stroke-width="1.5"/></svg></button>
+        <div class="body">
+          <div class="title">
+            <span class="n">25</span>
+            <a href="https://cdn.cs50.net/sql/2023/x/lectures/5/lecture5-720p.mp4" target="_blank" rel="noopener">Indexes</a>
+            
+            <span class="watch">Watch from 0:00</span>
+          </div>
+          <div class="meta">0:00-33:09 &middot; ~33 min &middot; Movie database, why indexes help, CREATE INDEX</div>
+          <div class="practice">Practice: Time a query before and after an index.</div>
+        </div>
+      </div>
+      <div class="row" data-id="s26">
+        <button type="button" class="check" aria-pressed="false" aria-label="Mark Index trade-offs done" onclick="toggle('s26')"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="#c0bebf" stroke-width="1.5"/></svg></button>
+        <div class="body">
+          <div class="title">
+            <span class="n">26</span>
+            <a href="https://cdn.cs50.net/sql/2023/x/lectures/5/lecture5-720p.mp4#t=1989" target="_blank" rel="noopener">Index trade-offs</a>
+            
+            <span class="watch">Watch from 33:09</span>
+          </div>
+          <div class="meta">33:09-1:01:38 &middot; ~28 min &middot; B-trees, partial indexes, VACUUM</div>
+          <div class="practice">Practice: Same.</div>
+        </div>
+      </div>
+      <div class="row" data-id="s27">
+        <button type="button" class="check" aria-pressed="false" aria-label="Mark Transactions done" onclick="toggle('s27')"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="#c0bebf" stroke-width="1.5"/></svg></button>
+        <div class="body">
+          <div class="title">
+            <span class="n">27</span>
+            <a href="https://cdn.cs50.net/sql/2023/x/lectures/5/lecture5-720p.mp4#t=3698" target="_blank" rel="noopener">Transactions</a>
+            
+            <span class="watch">Watch from 1:01:38</span>
+          </div>
+          <div class="meta">1:01:38-1:28:52 &middot; ~27 min &middot; Transactions, ACID, isolation, race conditions</div>
+          <div class="practice">Practice: Same.</div>
+        </div>
+      </div>
+      <div class="row" data-id="s28">
+        <button type="button" class="check" aria-pressed="false" aria-label="Mark Problem Set 5 done" onclick="toggle('s28')"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="#c0bebf" stroke-width="1.5"/></svg></button>
+        <div class="body">
+          <div class="title">
+            <span class="n">28</span>
+            <a href="https://cs50.harvard.edu/sql/psets/5/" target="_blank" rel="noopener">Problem Set 5</a>
+            <span class="tag">Certificate</span>
+            <span class="watch">Open Problem Set 5</span>
+          </div>
+          <div class="meta">In a Snap</div>
+          
+        </div>
+      </div>
+      <div class="row project" data-id="p4">
+        <button type="button" class="check" aria-pressed="false" aria-label="Mark Speed your project up done" onclick="toggle('p4')"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="#c0bebf" stroke-width="1.5"/></svg></button>
+        <div class="body">
+          <div class="title">
+            <span class="n n-project">P4</span>
+            <a href="https://cs50.harvard.edu/sql/project/" target="_blank" rel="noopener">Speed your project up</a>
+            <span class="tag tag-project">Your project</span>
+            <span class="watch">Open the project brief</span>
+          </div>
+          <div class="meta">Indexes and views for the questions you ask most. Note each choice for the optimizations section of DESIGN.md.</div>
+          
+        </div>
+      </div></div></section>
+<section class="group"><div class="glabel">official video · 2 h 9 min</div><h2>Week 6 - Scaling</h2><div class="sessions">
+      <div class="row" data-id="s29">
+        <button type="button" class="check" aria-pressed="false" aria-label="Mark Beyond SQLite done" onclick="toggle('s29')"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="#c0bebf" stroke-width="1.5"/></svg></button>
+        <div class="body">
+          <div class="title">
+            <span class="n">29</span>
+            <a href="https://cdn.cs50.net/sql/2023/x/lectures/6/lecture6-720p.mp4" target="_blank" rel="noopener">Beyond SQLite</a>
+            
+            <span class="watch">Watch from 0:00</span>
+          </div>
+          <div class="meta">0:00-18:13 &middot; ~18 min &middot; SQLite vs MySQL/PostgreSQL, MySQL data types</div>
+          <div class="practice">Practice: Note 3 differences from SQLite.</div>
+        </div>
+      </div>
+      <div class="row" data-id="s30">
+        <button type="button" class="check" aria-pressed="false" aria-label="Mark MySQL tables done" onclick="toggle('s30')"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="#c0bebf" stroke-width="1.5"/></svg></button>
+        <div class="body">
+          <div class="title">
+            <span class="n">30</span>
+            <a href="https://cdn.cs50.net/sql/2023/x/lectures/6/lecture6-720p.mp4#t=1093" target="_blank" rel="noopener">MySQL tables</a>
+            
+            <span class="watch">Watch from 18:13</span>
+          </div>
+          <div class="meta">18:13-56:25 &middot; ~38 min &middot; Creating tables, real numbers, dates, defaults</div>
+          <div class="practice">Practice: Same.</div>
+        </div>
+      </div>
+      <div class="row" data-id="s31">
+        <button type="button" class="check" aria-pressed="false" aria-label="Mark Procedures and PostgreSQL done" onclick="toggle('s31')"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="#c0bebf" stroke-width="1.5"/></svg></button>
+        <div class="body">
+          <div class="title">
+            <span class="n">31</span>
+            <a href="https://cdn.cs50.net/sql/2023/x/lectures/6/lecture6-720p.mp4#t=3385" target="_blank" rel="noopener">Procedures and PostgreSQL</a>
+            
+            <span class="watch">Watch from 56:25</span>
+          </div>
+          <div class="meta">56:25-1:28:47 &middot; ~32 min &middot; Stored procedures, intro to PostgreSQL</div>
+          <div class="practice">Practice: Same.</div>
+        </div>
+      </div>
+      <div class="row" data-id="s32">
+        <button type="button" class="check" aria-pressed="false" aria-label="Mark Scaling up done" onclick="toggle('s32')"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="#c0bebf" stroke-width="1.5"/></svg></button>
+        <div class="body">
+          <div class="title">
+            <span class="n">32</span>
+            <a href="https://cdn.cs50.net/sql/2023/x/lectures/6/lecture6-720p.mp4#t=5327" target="_blank" rel="noopener">Scaling up</a>
+            
+            <span class="watch">Watch from 1:28:47</span>
+          </div>
+          <div class="meta">1:28:47-1:54:35 &middot; ~26 min &middot; PostgreSQL vs MySQL, replication, sharding, access control</div>
+          <div class="practice">Practice: Same.</div>
+        </div>
+      </div>
+      <div class="row" data-id="s33">
+        <button type="button" class="check" aria-pressed="false" aria-label="Mark SQL injection and wrap-up done" onclick="toggle('s33')"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="#c0bebf" stroke-width="1.5"/></svg></button>
+        <div class="body">
+          <div class="title">
+            <span class="n">33</span>
+            <a href="https://cdn.cs50.net/sql/2023/x/lectures/6/lecture6-720p.mp4#t=6875" target="_blank" rel="noopener">SQL injection and wrap-up</a>
+            
+            <span class="watch">Watch from 1:54:35</span>
+          </div>
+          <div class="meta">1:54:35-2:09:29 &middot; ~15 min &middot; SQL injection, prepared statements, wrap-up</div>
+          <div class="practice">Practice: Same.</div>
+        </div>
+      </div>
+      <div class="row" data-id="s34">
+        <button type="button" class="check" aria-pressed="false" aria-label="Mark Problem Set 6, part 1 done" onclick="toggle('s34')"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="#c0bebf" stroke-width="1.5"/></svg></button>
+        <div class="body">
+          <div class="title">
+            <span class="n">34</span>
+            <a href="https://cs50.harvard.edu/sql/psets/6/" target="_blank" rel="noopener">Problem Set 6, part 1</a>
+            <span class="tag">Certificate</span>
+            <span class="watch">Open Problem Set 6</span>
+          </div>
+          <div class="meta">From the Deep</div>
+          
+        </div>
+      </div>
+      <div class="row" data-id="s35">
+        <button type="button" class="check" aria-pressed="false" aria-label="Mark Problem Set 6, part 2 done" onclick="toggle('s35')"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="#c0bebf" stroke-width="1.5"/></svg></button>
+        <div class="body">
+          <div class="title">
+            <span class="n">35</span>
+            <a href="https://cs50.harvard.edu/sql/psets/6/" target="_blank" rel="noopener">Problem Set 6, part 2</a>
+            <span class="tag">Certificate</span>
+            <span class="watch">Open Problem Set 6</span>
+          </div>
+          <div class="meta">Happy to Connect (Sentimental)</div>
+          
+        </div>
+      </div>
+      <div class="row project" data-id="p5">
+        <button type="button" class="check" aria-pressed="false" aria-label="Mark Write the project queries done" onclick="toggle('p5')"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="#c0bebf" stroke-width="1.5"/></svg></button>
+        <div class="body">
+          <div class="title">
+            <span class="n n-project">P5</span>
+            <a href="https://cs50.harvard.edu/sql/project/" target="_blank" rel="noopener">Write the project queries</a>
+            <span class="tag tag-project">Your project</span>
+            <span class="watch">Open the project brief</span>
+          </div>
+          <div class="meta">queries.sql: the questions your database answers. For JobCover: which associate is fastest, which job sources convert, what is stuck.</div>
+          
+        </div>
+      </div></div></section>
+<section class="group"><div class="glabel">allow 3-5 days</div><h2>Final project</h2><div class="sessions">
+      <div class="row" data-id="s36">
+        <button type="button" class="check" aria-pressed="false" aria-label="Mark Write DESIGN.md done" onclick="toggle('s36')"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="#c0bebf" stroke-width="1.5"/></svg></button>
+        <div class="body">
+          <div class="title">
+            <span class="n">36</span>
+            <a href="https://cs50.harvard.edu/sql/project/" target="_blank" rel="noopener">Write DESIGN.md</a>
+            <span class="tag">Certificate</span>
+            <span class="watch">Open the project brief</span>
+          </div>
+          <div class="meta">Purpose, scope, entities, relationships, optimizations, limitations - about 1,000 words - plus your ER diagram.</div>
+          
+        </div>
+      </div>
+      <div class="row" data-id="s37">
+        <button type="button" class="check" aria-pressed="false" aria-label="Mark Finish schema.sql and queries.sql done" onclick="toggle('s37')"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="#c0bebf" stroke-width="1.5"/></svg></button>
+        <div class="body">
+          <div class="title">
+            <span class="n">37</span>
+            <a href="https://cs50.harvard.edu/sql/project/" target="_blank" rel="noopener">Finish schema.sql and queries.sql</a>
+            <span class="tag">Certificate</span>
+            <span class="watch">Open the project brief</span>
+          </div>
+          <div class="meta">Annotated CREATE TABLE, INDEX and VIEW statements; annotated SELECT, INSERT, UPDATE, DELETE queries.</div>
+          
+        </div>
+      </div>
+      <div class="row" data-id="s38">
+        <button type="button" class="check" aria-pressed="false" aria-label="Mark Record the video done" onclick="toggle('s38')"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="#c0bebf" stroke-width="1.5"/></svg></button>
+        <div class="body">
+          <div class="title">
+            <span class="n">38</span>
+            <a href="https://cs50.harvard.edu/sql/project/" target="_blank" rel="noopener">Record the video</a>
+            <span class="tag">Certificate</span>
+            <span class="watch">Open the project brief</span>
+          </div>
+          <div class="meta">Up to 3 minutes. It opens with your project title, name, GitHub and edX usernames, city and country, and the date. Upload to YouTube; unlisted is fine, private is not.</div>
+          
+        </div>
+      </div>
+      <div class="row" data-id="s39">
+        <button type="button" class="check" aria-pressed="false" aria-label="Mark Submit done" onclick="toggle('s39')"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="#c0bebf" stroke-width="1.5"/></svg></button>
+        <div class="body">
+          <div class="title">
+            <span class="n">39</span>
+            <a href="https://cs50.harvard.edu/sql/project/" target="_blank" rel="noopener">Submit</a>
+            <span class="tag">Certificate</span>
+            <span class="watch">Open the project brief</span>
+          </div>
+          <div class="meta">Submit the form linked in the brief, then run submit50 cs50/problems/2024/sql/project from your project folder on cs50.dev.</div>
+          
+        </div>
+      </div>
+      <div class="row" data-id="s40">
+        <button type="button" class="check" aria-pressed="false" aria-label="Mark Claim your certificate done" onclick="toggle('s40')"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="#c0bebf" stroke-width="1.5"/></svg></button>
+        <div class="body">
+          <div class="title">
+            <span class="n">40</span>
+            <a href="https://cs50.me/cs50sql" target="_blank" rel="noopener">Claim your certificate</a>
+            <span class="tag">Certificate</span>
+            <span class="watch">Open the gradebook</span>
+          </div>
+          <div class="meta">Open your gradebook at cs50.me/cs50sql. Loading it triggers the free CS50 Certificate; claim it from the link at the top, by 30 Jun 2027.</div>
+          
+        </div>
+      </div></div></section>
+
+<section class="group"><div class="glabel">The default project, built for you</div><h2>Your project, step by step</h2>
+<p>A JobCover analytics database: every client, order, associate and delivery in one place, answering the questions you already ask - which associate is fastest, which lead source converts best, and which orders are stuck. It doubles as real infrastructure for the business, and it satisfies every final-project requirement. Swap in another idea anytime; the steps stay the same.</p>
+<div class="tables"><div class="table"><div class="tname">lead_sources</div><div class="tpurpose">Where a client first found you.</div><ul><li>id PK</li><li>name (Instagram DM, referral, website form)</li></ul></div><div class="table"><div class="tname">clients</div><div class="tpurpose">One row per client.</div><ul><li>id PK</li><li>name</li><li>phone</li><li>source_id FK - lead_sources</li><li>joined_on</li></ul></div><div class="table"><div class="tname">associates</div><div class="tpurpose">Your team, who deliver the orders.</div><ul><li>id PK</li><li>name</li><li>role</li><li>active</li></ul></div><div class="table"><div class="tname">orders</div><div class="tpurpose">One row per resume or job-discovery order.</div><ul><li>id PK</li><li>client_id FK - clients</li><li>service</li><li>price_inr</li><li>status</li><li>placed_on</li></ul></div><div class="table"><div class="tname">deliveries</div><div class="tpurpose">Each delivered draft. Turnaround is delivered_on minus placed_on.</div><ul><li>id PK</li><li>order_id FK - orders</li><li>associate_id FK - associates</li><li>delivered_on</li></ul></div></div><div class="caption">The five tables. PK is a primary key, FK a foreign key pointing at another table.</div>
+<h3>Build it in six moves <small>one per milestone, P1 to P5, then the final days</small></h3>
+<ol class="steps"><li>P1, end of Week 2 - Decide the idea and the questions. Default: the JobCover analytics database below. Write down the questions you want answered (the list further down is yours). On cs50.dev, download the template files: wget https://cdn.cs50.net/sql/2024/x/project/project.zip, then unzip project.zip.</li><li>P2, Week 3 - Design the schema. Sketch the ER diagram for the five tables below, pick a type for each column, and open DESIGN.md: fill in the purpose and scope sections while the Week 2 design lectures are fresh.</li><li>P3, Week 4 - Build and load. Write the CREATE TABLE statements in schema.sql with primary keys, foreign keys, NOT NULL and CHECK constraints. Load sample data: 3 sources, 4 associates, about 10 clients and 30-40 orders with deliveries - a CSV import (Week 3 lectures) makes this fast.</li><li>P4, Week 5 - Optimize. Add CREATE INDEX on the foreign keys you filter by, and one CREATE VIEW for order turnaround. Write a line per choice in the optimizations section of DESIGN.md.</li><li>P5, Week 6 - Write queries.sql. One annotated query per question below, plus one INSERT, one UPDATE and one DELETE to complete the required mix.</li><li>Final days, 3-5 - Assemble and submit. Finish DESIGN.md to about 1,000 words with the ER diagram embedded (the Mermaid.js live editor, or a photo of a hand sketch). Record the video, submit the form, run submit50, then claim your certificate. Official deadline: 30 Jun 2027.</li></ol>
+<h3>The questions your database answers <small>what queries.sql contains</small></h3>
+<ul class="items"><li>Fastest associate - average days from placed_on to delivered_on, grouped by associate (orders joined to deliveries).</li><li>Best-converting source - orders per lead source (orders joined to clients, then lead_sources).</li><li>Stuck orders - orders still in progress more than 3 days after placed_on.</li><li>Revenue - total price_inr per service, and per month.</li><li>Workload right now - open orders each associate is holding.</li><li>Plus one UPDATE (mark an order delivered) and one DELETE (remove a test client) to complete the required mix.</li></ul>
+<h3>What you submit <small>all four are required</small></h3>
+<div class="facts"><div class="factrow"><div class="fl">DESIGN.md</div><div class="fv">About 1,000 words: purpose, scope, entities, relationships, optimizations, limitations, plus the ER diagram</div></div><div class="factrow"><div class="fl">schema.sql</div><div class="fv">Annotated CREATE TABLE, CREATE INDEX and CREATE VIEW statements</div></div><div class="factrow"><div class="fl">queries.sql</div><div class="fv">Annotated SELECT, INSERT, UPDATE and DELETE statements</div></div><div class="factrow"><div class="fl">Video</div><div class="fv">Up to 3 minutes; opens with the project title, your name, GitHub and edX usernames, city and country, and the date. YouTube unlisted is fine</div></div></div>
+<div class="callout warn"><b>Official rules</b><br>Everything above follows the official spec at <a href="https://cs50.harvard.edu/sql/project/" target="_blank" rel="noopener">cs50.harvard.edu/sql/project</a>. Submit and claim the certificate by Wed 30 Jun 2027, 7:59 PM EDT. CS50 staff audit submissions, so the database itself must be your work - this guide only maps the steps.</div>
+</section>
+
+<div class="closing">Course weeks, problem sets, final project rules and certificate rules checked on cs50.harvard.edu; watch links are the official CS50-hosted lecture videos (ad-free), with session times derived from their official English subtitles, 12 Dec 2026.</div>
+</div>
+<script>
+const WEEKS=[{"id":"w0","sessions":["s1","s2","s3","s4","s5"]},{"id":"w1","sessions":["s6","s7","s8","s9","s10","s11"]},{"id":"w2","sessions":["s12","s13","s14","s15","p1"]},{"id":"w3","sessions":["s16","s17","s18","s19","s20","p2"]},{"id":"w4","sessions":["s21","s22","s23","s24","p3"]},{"id":"w5","sessions":["s25","s26","s27","s28","p4"]},{"id":"w6","sessions":["s29","s30","s31","s32","s33","s34","s35","p5"]},{"id":"proj","sessions":["s36","s37","s38","s39","s40"]}];
+const ALL=WEEKS.flatMap(w=>w.sessions);
+const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+let done={};try{done=JSON.parse(localStorage.getItem('cs50sql-progress.v1')||'{}')}catch(e){}
+let pace='steady';try{pace=JSON.parse(localStorage.getItem('cs50sql-pace.v1')||'"steady"')}catch(e){}
+const CHECK='<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#73a89a"/><path d="M6 10.2l2.6 2.6L14 7.4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const CIRCLE='<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="#c0bebf" stroke-width="1.5"/></svg>';
+function fmtDate(d){return DAYS[d.getDay()]+' '+d.getDate()+' '+MONTHS[d.getMonth()]}
+function render(){
+  const dc=ALL.filter(id=>done[id]).length,total=ALL.length,pct=Math.round(dc/total*100);
+  const fact=document.getElementById('fact');fact.textContent=dc+' of '+total+' steps done';fact.className='fact'+(dc>0?' known':'');
+  document.getElementById('pct').textContent=dc+' of '+total+' done - '+pct+'%. Each bar is one stage of the plan.';
+  WEEKS.forEach(w=>{const f=w.sessions.filter(id=>done[id]).length/w.sessions.length;document.querySelector('[data-seg="'+w.id+'"]').style.width=Math.round(f*100)+'%';});
+  document.querySelectorAll('.row[data-id]').forEach(r=>{const id=r.dataset.id,on=!!done[id];r.classList.toggle('done',on);const b=r.querySelector('.check');b.setAttribute('aria-pressed',on);b.innerHTML=on?CHECK:CIRCLE;b.setAttribute('aria-label','Mark '+r.querySelector('.title a').textContent+(on?' not done':' done'));});
+  document.getElementById('pace1').classList.toggle('on',pace==='steady');
+  document.getElementById('pace2').classList.toggle('on',pace==='fast');
+  const perDay=pace==='fast'?2:1,remaining=total-dc,fin=new Date();fin.setDate(fin.getDate()+Math.ceil(remaining/perDay));
+  document.getElementById('eta').textContent=remaining===0?'Course done, certificate earned. Nice work.':('At '+perDay+' a day you finish around '+fmtDate(fin)+'. Ticks and pace save on this device.');
+}
+function toggle(id){done[id]=!done[id];if(!done[id])delete done[id];try{localStorage.setItem('cs50sql-progress.v1',JSON.stringify(done))}catch(e){}render()}
+function setPace(p){pace=p;try{localStorage.setItem('cs50sql-pace.v1',JSON.stringify(p))}catch(e){}render()}
+render();
+</script></body></html>
